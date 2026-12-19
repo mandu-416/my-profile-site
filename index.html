@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="김만두 - 프론트엔드 개발자 · 학생 프로필 페이지" />
+  <title>김만두 | 프론트엔드 개발자</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: '#4B0C40',
+            berry: '#6E0014',
+            sun: '#F5D52E',
+            sky: '#5BCBFF',
+            blush: '#FFC0F5',
+            leaf: '#8FD16A',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-sans bg-white text-slate-700 antialiased">
+
+  <!-- 헤더 / 네비게이션 -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-slate-100 bg-white/85 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5" aria-label="주요 메뉴">
+      <a href="#top" class="text-2xl font-extrabold text-plum">김만두<span class="text-sky">.</span></a>
+
+      <ul class="hidden items-center gap-10 text-base font-semibold md:flex">
+        <li><a href="#about" data-nav class="nav-link transition hover:text-plum">소개</a></li>
+        <li><a href="#skills" data-nav class="nav-link transition hover:text-plum">기술</a></li>
+        <li><a href="#projects" data-nav class="nav-link transition hover:text-plum">프로젝트</a></li>
+        <li><a href="#contact" data-nav class="nav-link transition hover:text-plum">연락처</a></li>
+      </ul>
+
+      <button id="menu-toggle" type="button" class="rounded-lg p-2 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-plum md:hidden" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </nav>
+
+    <ul id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-6 py-3 text-base font-semibold md:hidden">
+      <li><a href="#about" class="block py-2 hover:text-plum">소개</a></li>
+      <li><a href="#skills" class="block py-2 hover:text-plum">기술</a></li>
+      <li><a href="#projects" class="block py-2 hover:text-plum">프로젝트</a></li>
+      <li><a href="#contact" class="block py-2 hover:text-plum">연락처</a></li>
+    </ul>
+  </header>
+
+  <main id="top">
+
+    <!-- 히어로: 자두색 바탕 + 겹친 카드 콜라주 -->
+    <section class="relative overflow-hidden bg-plum pb-28 pt-40 text-white">
+      <!-- 곡선 리본 -->
+      <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40 620 C 300 480, 520 760, 860 560 S 1300 280, 1480 420" fill="none" stroke="#F5D52E" stroke-width="26" stroke-linecap="round" />
+        <path d="M-40 680 C 320 560, 560 820, 900 640 S 1320 360, 1480 500" fill="none" stroke="#5BCBFF" stroke-width="14" stroke-linecap="round" opacity="0.9" />
+      </svg>
+
+      <div class="reveal relative mx-auto grid max-w-6xl items-center gap-14 px-6 md:grid-cols-2">
+        <!-- 왼쪽: 텍스트 -->
+        <div class="text-center md:text-left">
+          <p class="mb-5 inline-block rounded-full bg-sun px-4 py-1.5 text-sm font-bold text-plum">프론트엔드 개발자 · 학생</p>
+          <h1 class="text-6xl font-extrabold tracking-tight sm:text-7xl">
+            김만두<span class="text-sun">.</span>
+          </h1>
+          <p class="mt-6 text-lg leading-relaxed text-white/80">
+            사용자가 편하게 느끼는 웹 화면을 만드는 것을 좋아합니다.<br class="hidden sm:block" />
+            배우는 과정도 기록하며 성장하는 개발자가 되고 싶어요.
+          </p>
+          <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row md:justify-start">
+            <a href="#projects" class="rounded-2xl bg-sun px-8 py-4 text-center font-bold text-plum shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white">프로젝트 보기</a>
+            <a href="#contact" class="rounded-2xl border-2 border-white/80 px-8 py-4 text-center font-bold text-white transition hover:bg-white hover:text-plum focus:outline-none focus-visible:ring-2 focus-visible:ring-white">연락하기</a>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 겹친 콜라주 -->
+        <div class="relative mx-auto h-80 w-full max-w-md sm:h-96" aria-hidden="true">
+          <div class="absolute left-2 top-10 flex h-44 w-56 -rotate-6 items-center justify-center rounded-3xl bg-sky font-mono text-4xl font-bold text-plum shadow-[0_24px_50px_-12px_rgba(0,0,0,0.45)]">&lt;/&gt;</div>
+          <div class="absolute right-0 top-0 flex h-40 w-48 rotate-6 items-center justify-center rounded-3xl bg-blush text-3xl font-extrabold text-plum shadow-[0_24px_50px_-12px_rgba(0,0,0,0.45)]">CSS</div>
+          <div class="absolute bottom-4 left-12 flex h-36 w-52 -rotate-3 items-center justify-center rounded-3xl bg-leaf text-3xl font-extrabold text-plum shadow-[0_24px_50px_-12px_rgba(0,0,0,0.45)]">JS</div>
+
+          <!-- 체크 배지 카드 -->
+          <div class="absolute right-4 top-40 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl">
+            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-leaf">
+              <svg class="h-5 w-5 text-plum" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+            </span>
+            <span class="text-sm font-bold text-plum">학습 중</span>
+          </div>
+
+          <!-- 알약 칩 -->
+          <div class="absolute bottom-0 right-2 rounded-full bg-white px-5 py-2 text-sm font-bold text-plum shadow-xl">HTML · CSS · JS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 소개 -->
+    <section id="about" class="reveal bg-[#FFF8E7] py-24">
+      <div class="mx-auto max-w-3xl px-6">
+        <h2 class="mb-2 text-sm font-bold uppercase tracking-widest text-berry">About</h2>
+        <h3 class="mb-8 text-4xl font-extrabold text-plum">소개</h3>
+        <div class="rounded-3xl bg-white p-10 shadow-[0_20px_50px_-12px_rgba(75,12,64,0.2)]">
+          <p class="text-lg leading-relaxed">
+            안녕하세요, 김만두입니다. 저는 <strong class="text-plum">만두 언니/노비</strong>라는 별명을 가진 프론트엔드 개발자이자 학생입니다.
+            작은 디테일이 쌓여 좋은 경험이 된다고 믿으며, 읽기 쉬운 코드와 깔끔한 UI를 목표로 공부하고 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기술 스택 -->
+    <section id="skills" class="reveal bg-[#FFFDF8] py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="mb-2 text-sm font-bold uppercase tracking-widest text-berry">Skills</h2>
+        <h3 class="mb-12 text-4xl font-extrabold text-plum">기술 스택</h3>
+        <ul class="grid gap-8 sm:grid-cols-3">
+          <li class="rounded-3xl bg-white p-10 text-center shadow-[0_20px_50px_-12px_rgba(75,12,64,0.2)] transition hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(75,12,64,0.35)]">
+            <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blush text-2xl font-extrabold text-plum">H</div>
+            <p class="text-lg font-bold text-plum">HTML</p>
+            <p class="mt-2 text-sm text-slate-500">의미 있는 마크업 구조</p>
+          </li>
+          <li class="rounded-3xl bg-white p-10 text-center shadow-[0_20px_50px_-12px_rgba(75,12,64,0.2)] transition hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(75,12,64,0.35)]">
+            <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky text-2xl font-extrabold text-plum">C</div>
+            <p class="text-lg font-bold text-plum">CSS</p>
+            <p class="mt-2 text-sm text-slate-500">반응형 레이아웃과 스타일링</p>
+          </li>
+          <li class="rounded-3xl bg-white p-10 text-center shadow-[0_20px_50px_-12px_rgba(75,12,64,0.2)] transition hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(75,12,64,0.35)]">
+            <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-sun text-2xl font-extrabold text-plum">J</div>
+            <p class="text-lg font-bold text-plum">JavaScript</p>
+            <p class="mt-2 text-sm text-slate-500">인터랙션과 동적인 화면</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 프로젝트 -->
+    <section id="projects" class="reveal mx-auto max-w-6xl px-6 py-24">
+      <h2 class="mb-2 text-sm font-bold uppercase tracking-widest text-berry">Projects</h2>
+      <h3 class="mb-12 text-4xl font-extrabold text-plum">프로젝트</h3>
+      <div class="grid gap-10 md:grid-cols-3">
+
+        <article class="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_20px_50px_-12px_rgba(75,12,64,0.25)] transition hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(75,12,64,0.4)]">
+          <div class="relative h-44 overflow-hidden bg-plum" aria-hidden="true">
+            <div class="absolute -left-4 top-6 h-24 w-24 rounded-full bg-sky"></div>
+            <div class="absolute right-6 top-10 h-20 w-28 rotate-12 rounded-2xl bg-blush"></div>
+            <div class="absolute bottom-0 left-1/2 h-10 w-40 -translate-x-1/2 rounded-t-full bg-sun"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h4 class="text-xl font-extrabold text-plum">프로젝트 제목 1</h4>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">프로젝트에 대한 짧은 설명을 여기에 적어주세요.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+              <li class="rounded-full bg-blush px-3 py-1 text-plum">HTML</li>
+              <li class="rounded-full bg-sky px-3 py-1 text-plum">CSS</li>
+              <li class="rounded-full bg-leaf px-3 py-1 text-plum">JavaScript</li>
+            </ul>
+            <a href="#" class="mt-6 font-bold text-berry hover:underline">자세히 보기 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_20px_50px_-12px_rgba(75,12,64,0.25)] transition hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(75,12,64,0.4)]">
+          <div class="relative h-44 overflow-hidden bg-berry" aria-hidden="true">
+            <div class="absolute right-4 top-4 h-28 w-28 rounded-full bg-sun"></div>
+            <div class="absolute bottom-6 left-6 h-16 w-36 -rotate-6 rounded-2xl bg-sky"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h4 class="text-xl font-extrabold text-plum">프로젝트 제목 2</h4>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">프로젝트에 대한 짧은 설명을 여기에 적어주세요.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+              <li class="rounded-full bg-blush px-3 py-1 text-plum">HTML</li>
+              <li class="rounded-full bg-sky px-3 py-1 text-plum">CSS</li>
+              <li class="rounded-full bg-leaf px-3 py-1 text-plum">JavaScript</li>
+            </ul>
+            <a href="#" class="mt-6 font-bold text-berry hover:underline">자세히 보기 &rarr;</a>
+          </div>
+        </article>
+
+        <article class="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_20px_50px_-12px_rgba(75,12,64,0.25)] transition hover:-translate-y-2 hover:shadow-[0_30px_60px_-12px_rgba(75,12,64,0.4)]">
+          <div class="relative h-44 overflow-hidden bg-plum" aria-hidden="true">
+            <div class="absolute left-8 top-8 h-20 w-20 rounded-2xl bg-leaf"></div>
+            <div class="absolute bottom-0 right-0 h-24 w-32 rounded-tl-full bg-blush"></div>
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h4 class="text-xl font-extrabold text-plum">프로젝트 제목 3</h4>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-500">프로젝트에 대한 짧은 설명을 여기에 적어주세요.</p>
+            <ul class="mt-5 flex flex-wrap gap-2 text-xs font-bold">
+              <li class="rounded-full bg-blush px-3 py-1 text-plum">HTML</li>
+              <li class="rounded-full bg-sky px-3 py-1 text-plum">CSS</li>
+              <li class="rounded-full bg-leaf px-3 py-1 text-plum">JavaScript</li>
+            </ul>
+            <a href="#" class="mt-6 font-bold text-berry hover:underline">자세히 보기 &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact" class="reveal px-6 pb-28">
+      <div class="mx-auto max-w-3xl rounded-[2.5rem] bg-plum p-14 text-center text-white shadow-[0_30px_60px_-12px_rgba(75,12,64,0.5)]">
+        <h2 class="text-4xl font-extrabold">연락처</h2>
+        <p class="mt-4 text-lg text-white/75">협업이나 문의는 언제든 환영합니다.</p>
+        <a href="mailto:sample@sample.com" class="mt-10 inline-block rounded-2xl bg-sun px-9 py-4 text-lg font-bold text-plum shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white">sample@sample.com</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-100 py-8 text-center text-sm text-slate-400">
+    &copy; <span id="year"></span> 김만두. All rights reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
